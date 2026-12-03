@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="Une petite galerie pleine de tendresse et de caractère : bébé et police, deux portraits à découvrir.">
+  <title>Petits instants — Galerie</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b29;
+      --muted: #65716c;
+      --paper: #f6f2e9;
+      --card: #fffdf8;
+      --green: #264c43;
+      --orange: #e58b62;
+      --line: rgba(32, 43, 41, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+
+    .wordmark-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: .8rem;
+    }
+
+    .topbar-note {
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    main { padding: 70px 0 84px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 17px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      background: var(--orange);
+      content: "";
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .96;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .intro-copy {
+      max-width: 220px;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: start;
+      gap: 22px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      padding: 10px;
+      border: 1px solid rgba(32, 43, 41, .07);
+      border-radius: 7px;
+      background: var(--card);
+      box-shadow: 0 20px 50px rgba(48, 47, 38, .08);
+    }
+
+    .photo-card:nth-child(2) { margin-top: 74px; }
+
+    .image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #e8e4da;
+    }
+
+    .photo-card:first-child .image-wrap { aspect-ratio: 4 / 4.7; }
+    .photo-card:nth-child(2) .image-wrap { aspect-ratio: 4 / 4.3; }
+
+    .image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .photo-card:hover img { transform: scale(1.035); }
+
+    .photo-card:first-child img { object-position: center 44%; }
+    .photo-card:nth-child(2) img { object-position: center 43%; }
+
+    figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 19px 12px 14px;
+    }
+
+    .caption-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      letter-spacing: -.03em;
+    }
+
+    .caption-subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .number {
+      align-self: flex-start;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .12em;
+    }
+
+    .closing-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 52px 0 0;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .closing-note span { color: var(--orange); font-style: normal; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    @media (max-width: 680px) {
+      .page-shell { width: min(100% - 32px, 480px); }
+      .topbar { min-height: 68px; }
+      .topbar-note { font-size: .65rem; }
+      main { padding: 54px 0 62px; }
+      .intro { grid-template-columns: 1fr; gap: 19px; margin-bottom: 28px; }
+      .intro-copy { max-width: 310px; }
+      .gallery { grid-template-columns: 1fr; gap: 17px; }
+      .photo-card:nth-child(2) { margin-top: 0; }
+      .photo-card:first-child .image-wrap,
+      .photo-card:nth-child(2) .image-wrap { aspect-ratio: 4 / 3.8; }
+      .closing-note { margin-top: 36px; font-size: 1.05rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#accueil" aria-label="Petits instants, accueil">
+        <span class="wordmark-mark" aria-hidden="true">g.</span>
+        <span>PETITS INSTANTS</span>
+      </a>
+      <span class="topbar-note">Galerie photo · 01—02</span>
+    </header>
+
+    <main id="accueil">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Deux portraits, deux univers</p>
+          <h1 id="page-title">La douceur<br>et <em>le courage.</em></h1>
+        </div>
+        <p class="intro-copy">Un petit duo de photos qui raconte la vie dans toute sa tendresse et son énergie.</p>
+      </section>
+
+      <section class="gallery" aria-label="Galerie bébé et police">
+        <figure class="photo-card">
+          <div class="image-wrap">
+            <img src="./b%C3%A9b%C3%A9.png" alt="Portrait de bébé" fetchpriority="high">
+          </div>
+          <figcaption>
+            <div>
+              <h2 class="caption-title">Tout en douceur</h2>
+              <p class="caption-subtitle">Les premiers instants, précieux et lumineux.</p>
+            </div>
+            <span class="number" aria-hidden="true">01</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="image-wrap">
+            <img src="./police.jpg" alt="Photo sur le thème de la police" loading="lazy">
+          </div>
+          <figcaption>
+            <div>
+              <h2 class="caption-title">En première ligne</h2>
+              <p class="caption-subtitle">Du caractère, de l'engagement et du cœur.</p>
+            </div>
+            <span class="number" aria-hidden="true">02</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <p class="closing-note"><span aria-hidden="true">✳</span> Chaque image a son histoire. <span aria-hidden="true">✳</span></p>
+    </main>
+
+    <footer>
+      <span>Une galerie à regarder avec le cœur.</span>
+      <span>© Galerie</span>
+    </footer>
+  </div>
+</body>
+</html>
